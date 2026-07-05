@@ -1,0 +1,7 @@
+'use client'
+import { LangProvider } from '@/contexts/LangContext'
+import { ReactNode } from 'react'
+
+export default function ClientProviders({ children }: { children: ReactNode }) {
+  return <LangProvider>{children}</LangProvider>
+}

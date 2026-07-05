@@ -1,0 +1,30 @@
+name: Run Sprint
+
+on:
+  workflow_dispatch:
+    inputs:
+      sprint_number:
+        description: 'Sprint number to run'
+        required: true
+        default: '1'
+        type: string
+
+jobs:
+  run-sprint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: SSH to VPS and run sprint
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: 72.62.57.100
+          username: root
+          key: ${{ secrets.VPS_SSH_KEY }}
+          command_timeout: 85m
+          script: |
+            set -e
+            cd /root/marius-crm-dashboard
+            git pull origin main
+            export ANTHROPIC_API_KEY=$(grep ANTHROPIC_API_KEY /root/marius-assistant/.env | cut -d= -f2 | tr -d '"' | tr -d "'" | xargs)
+            export PATH="$HOME/.local/bin:$PATH"
+            ~/claude-scripts/run-sprint.sh ${{ inputs.sprint_number }}
