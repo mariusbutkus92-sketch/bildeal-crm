@@ -18,7 +18,7 @@ export async function POST(req: Request) {
         phone: phone || null,
         source: source || null,
         rt_member: rt_member ?? false,
-        cvr: cvr || null,
+        cvr_number: cvr || null,
         status: 'Lead',
         ai_score: 0,
         ai_reasons: [],
